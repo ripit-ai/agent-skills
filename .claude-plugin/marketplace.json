@@ -1,0 +1,24 @@
+{
+  "name": "bjhale-skills",
+  "owner": {
+    "name": "Billy Hale",
+    "email": "bjhale@gmail.com"
+  },
+  "metadata": {
+    "description": "Agent skills for visual regression testing with momus",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "momus",
+      "description": "Run momus, configure momus.config.ts, and triage visual diffs between a dev and a prod deployment",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/checking-visual-regressions-with-momus",
+        "./skills/configuring-momus",
+        "./skills/triaging-momus-diffs"
+      ]
+    }
+  ]
+}
