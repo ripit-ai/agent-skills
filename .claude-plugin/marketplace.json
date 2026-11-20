@@ -1,11 +1,11 @@
 {
-  "name": "bjhale-skills",
+  "name": "ripit-ai-skills",
   "owner": {
     "name": "Billy Hale",
     "email": "bjhale@gmail.com"
   },
   "metadata": {
-    "description": "Agent skills for visual regression testing with momus",
+    "description": "Agent skills for ripit-ai products",
     "version": "1.0.0"
   },
   "plugins": [
