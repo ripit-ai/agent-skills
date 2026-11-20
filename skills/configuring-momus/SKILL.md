@@ -92,11 +92,13 @@ Batch such edits.
 - Upload `momus-report.html` (plus `momus-report-images/` with
   `--report-images thumbnails`) with `if: always()`.
 - Pass `--commit`, `--branch`, `--pr` for provenance.
+- For later CI steps to read, add `--json momus-results.json`. It's a versioned
+  document with the verdict, counts, and every comparison.
 
 Working examples for GitHub Actions and GitLab: momus `docs/ci.md`.
 
 ## After writing the config
 
-Add `momus.sqlite`, `momus-report.html`, `momus-report-images/` to
-`.gitignore` unless the project commits the baseline. Then run it —
+Add `momus.sqlite`, `momus-report.html`, `momus-report-images/`,
+`momus-results.json` and `momus-results/` to `.gitignore` unless the project commits the baseline. Then run it —
 **REQUIRED:** checking-visual-regressions-with-momus.

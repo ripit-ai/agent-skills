@@ -17,9 +17,13 @@ make the gate go green without making dev any better.
 
 ## Process
 
-1. Extract the rows: `python3 <checking-visual-regressions-with-momus>/scripts/momus_results.py momus.sqlite --extract momus-results`
-2. For each row, **open the diff and both screenshots.** Locate the changed
-   regions the script lists.
+1. Get the results document with its images as files. The commands are in
+   checking-visual-regressions-with-momus under "Reading the result":
+   `--json` plus `--report-images link`, on `run`, or on `report` for a run
+   that already happened.
+2. For each comparison whose `outcome` isn't `pass`, **open the diff and both
+   screenshots** (`diff.image.file`, `dev.image.file`, `prod.image.file`), and
+   find the `regions` it lists.
 3. Classify it with the table below.
 4. Act on the class. Re-run. Repeat until every remaining failure is one you can
    name and justify to the user.
@@ -36,15 +40,15 @@ make the gate go green without making dev any better.
 | "N minutes ago", dates, copyright year | **Clock** | `stabilize.clock: "<ISO instant>"`. |
 | Content differs because dev's data differs (CMS, seed data) | **Data drift** | Tell the user; it's not a UI regression. Don't mask whole content areas. |
 | Whole page shifted down by N px | **Upstream cause** | Find the first changed region from the top; that's usually the real change. |
-| `dev is Npx taller` with magenta band | **Height change** | Something above grew. Treat like a shift. |
+| `dev.height` ≠ `prod.height`, magenta band | **Height change** | Something above grew. Treat like a shift. |
 | `added` / `removed` | **Page set changed** | Intended (new/deleted route)? `--allow-added` / `--allow-removed`. Otherwise a broken route. |
 | `unstable` | **Prod itself moves** | Doesn't fail the gate, but a real change in that region would be tolerated too. Mask the moving element. |
 
 Prefer fixing noise at the source: `mask` one element, not a container; a
 per-path `diff.overrides` entry, not the global `failScore`.
 
-**Reading scores:** the script prints percentages; config takes fractions
-(`failScore: 0.01` = 1.00%). A score is changed pixels ÷ *all* pixels, so the
+**Reading scores:** `diffScore` and `failScore` are fractions, the same unit
+the config uses (`0.0106` = 1.06%). The HTML report shows percentages. A score is changed pixels ÷ *all* pixels, so the
 same change scores lower on a wider or taller page: "barely over" at 375px can
 be a large visual change, and passing at 1280px doesn't make it small. Judge by
 the images, not the margin.
